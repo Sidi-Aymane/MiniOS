@@ -1,0 +1,70 @@
+classDiagram
+    class Processus {
+        <<abstract>>
+        -int pid
+        -String nom
+        -long debut
+        -String priorite
+        +calculerMemoire() int*
+        +getDureeSecondes() long
+        +estActif() boolean
+        ~activer(int quantite)
+        ~desactiver()
+    }
+    class Application {
+        +calculerMemoire() int
+    }
+    class Calculatrice {
+        +calculerMemoire() int
+        +appuyer(String touche) String
+    }
+    class AllocationMemoire {
+        -int quantite
+        +getQuantite() int
+    }
+    class MiniOS {
+        -ArrayList~Processus~ processusActifs
+        +demarrerProcessus(Processus p)
+        +arreterProcessus(int pid)
+        +modifierPriorite(int pid, String valeur)
+        +getMemoireLibre() int
+        +getMemoireUtilisee() int
+    }
+    class Journal {
+        +enregistrer(String operation, Processus p, String message)
+        +lireHistorique() String
+    }
+    class DocumentDAO {
+        <<interface>>
+        +lister(boolean corbeille) ArrayList~String~
+        +lire(String nom) String
+        +enregistrer(String nom, String texte, boolean nouveau)
+        +renommer(String nom, String autre)
+        +mettreEnCorbeille(String nom)
+        +restaurer(String nom)
+        +supprimer(String nom)
+        +retirerAvertissement() String
+    }
+    class VueMiniOS {
+        +ouvrir(String nom)
+        +retirer(String nom)
+        +actualiser(MiniOS os)
+    }
+    class ControleurMiniOS {
+        +actionPerformed(ActionEvent evenement)
+        +windowClosing(WindowEvent evenement)
+    }
+    Main ..> ControleurMiniOS
+    Main ..> DocumentsFichiers
+    ControleurMiniOS --> VueMiniOS
+    ControleurMiniOS --> MiniOS
+    ControleurMiniOS --> DocumentDAO
+    ControleurMiniOS ..> Calculatrice
+    DocumentDAO <|.. DocumentsFichiers
+    DocumentsFichiers --> Journal
+    MiniOS --> Journal
+    MiniOS --> "0..*" Processus
+    MiniOS ..> MemoireInsuffisanteException
+    Processus <|-- Application
+    Application <|-- Calculatrice
+    Processus "1" *-- "0..1" AllocationMemoire

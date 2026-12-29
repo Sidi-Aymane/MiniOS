@@ -1,0 +1,5 @@
+{
+    "java.project.sourcePaths": ["src", "tests"],
+    "java.project.outputPath": "bin-vscode",
+    "files.encoding": "utf8"
+}

@@ -1,0 +1,21 @@
+# Compilation Java
+bin/
+bin-tests/
+bin-vscode/
+*.class
+
+# Fichiers temporaires et sorties locales
+tmp/
+output/
+*.tmp
+*.log
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# Documents, corbeille et historique de l'utilisateur
+/donnees/
+
+# Supports de cours (les logos PNG restent inclus)
+/OS logo/**/*.[pP][dD][fF]
